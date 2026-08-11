@@ -128,7 +128,6 @@ namespace Carbon.Plugins
             public string AmmoType = "";
             public string CustomName = "";
             public string Container = "main";
-            public int Slot = -1;
         }
 
         private class PlayerData
@@ -1451,7 +1450,7 @@ namespace Carbon.Plugins
             if (arg == null || arg.Args == null || index < 0 || index >= arg.Args.Length)
                 return string.Empty;
 
-            return arg.Args[index].ToString();
+            return arg.GetString(index);
         }
 
         private string ArgJoined(ConsoleSystem.Arg arg, int startIndex)
@@ -1461,7 +1460,7 @@ namespace Carbon.Plugins
 
             var values = new List<string>();
             for (int i = startIndex; i < arg.Args.Length; i++)
-                values.Add(arg.Args[i].ToString());
+                values.Add(arg.GetString(i));
 
             return string.Join(" ", values);
         }
